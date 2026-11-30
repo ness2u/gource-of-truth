@@ -8,4 +8,15 @@
 
 ## Next week (from ness, 2026-11-02)
 
-- [ ] **Rendering update** (ness, typed to the TPM): settings that group files and show big projects; parallelism to cut the 15-20 min render.
+- [x] **Rendering update** (ness, typed to the TPM): settings that group files and show big projects; parallelism to cut the 15-20 min render.
+  Done 2026-11-30 as the `projects` style (see audit). Grouping: colour by project, the project as the worker, subprojects,
+  collapse depth, captions, legend. Speed: collapse cut a full-year render ~40% (848 s to 512 s on the same frames); true
+  parallelism was not built (below).
+- [ ] **Parallel chunked render** (open, needs a call). Gource is the whole bottleneck (single-threaded; bloom, llvmpipe threads
+  and the x264 preset change little). `--start-date` starts from an empty tree, so chunks would need a primed log (every file
+  alive at the boundary, added at a lead-in) and crossfades to hide the layout jump at each seam. ~N-fold faster, at the cost
+  of a visible seam every chunk. `FPS=30` halves the frame count, which should roughly halve the time with no seams (not benchmarked).
+- [ ] **Stable project colours.** Hues follow activity rank, so a project's colour can shift between monthly renders. Pin them
+  in `got.conf` (e.g. `PROJECT_COLOURS="ipsa-agent=FF6E26 ..."`) if month-to-month consistency matters.
+- [ ] **The `projects/` hub is crowded** at year end: ~20 repos sit close to their parent node because gource sizes a node's
+  ring by its own files. Labels were moved off it (repo names ride the workers and the legend); the knot of small clusters remains.

@@ -42,9 +42,10 @@ podman run --rm -t \
     -v "$(pwd)/output:/output:z" \
     -v "$(pwd)/got.conf:/usr/local/got/got.conf:z" \
     -e SCAN_ROOT="/src" \
-    -e START_DATE \
-    -e RESOLUTION \
     -e EXTRA_IGNORES \
+    $(for v in STYLE START_DATE RESOLUTION FPS SECONDS_PER_DAY COLLAPSE_DEPTH USER_MODE \
+        AUTHOR_NAME LEDGER_NAME LEGEND_ROWS HOLD_SECONDS TITLE X264_PRESET \
+        SUBPROJECT_ROOTS NOISE_REGEX; do printf -- "-e %s " "$v"; done) \
     "${IMAGE_NAME}:${CONTAINER_TAG}"
 
 echo "✅ Done."

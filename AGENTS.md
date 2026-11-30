@@ -6,7 +6,8 @@ engine. Small, stable utility — see `readme.md` for usage.
 
 Rules:
 - Pure Bash + containers; no Python in scripts (use yq/jq/awk if needed).
-- `got.conf` controls repo discovery/ignore patterns; `scripts/common.sh` is the
+- `got.conf` controls repo discovery/ignore patterns and the render's subprojects/noise filter;
+  `scripts/enrich.awk` makes the merged log project-aware (busybox awk: test in the container); `scripts/common.sh` is the
   shared discovery library used by the `super-git-*` mass tools.
 - Output `.mp4` artifacts land in `output/` and are not committed.
 - History in `audit.md`; tasks in `todo.md`.
